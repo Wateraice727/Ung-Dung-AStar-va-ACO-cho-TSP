@@ -1,0 +1,32 @@
+{
+  "burma14": {
+    "n": 14,
+    "edge_weight_type": "GEO",
+    "optimal_length": 3323.0,
+    "file": "burma14.tsp"
+  },
+  "ulysses16": {
+    "n": 16,
+    "edge_weight_type": "GEO",
+    "optimal_length": 6859.0,
+    "file": "ulysses16.tsp"
+  },
+  "eil51": {
+    "n": 51,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 426.0,
+    "file": "eil51.tsp"
+  },
+  "berlin52": {
+    "n": 52,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 7542.0,
+    "file": "berlin52.tsp"
+  },
+  "kroA100": {
+    "n": 100,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 21282.0,
+    "file": "kroA100.tsp"
+  }
+}

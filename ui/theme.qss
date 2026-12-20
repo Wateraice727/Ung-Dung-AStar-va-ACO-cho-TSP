@@ -1,0 +1,199 @@
+/* Giấy bản đồ #F8FAF9, Khung dock #ECEFF1, Đường kẻ 1px #C3CBD2, Mực chữ #1D2833, Tuyến tối ưu #003B6F, Vết pheromone #B5800F */
+
+* {
+    font-family: "Segoe UI";
+    font-size: 9pt;
+    color: #1D2833;
+}
+
+QMainWindow, QDockWidget, QMenuBar, QToolBar, QStatusBar, QFrame#playback {
+    background: #ECEFF1;
+}
+
+QMainWindow::separator {
+    background: #C3CBD2;
+    width: 1px;
+    height: 1px;
+}
+
+QDockWidget {
+    font-size: 10pt;
+}
+
+QDockWidget::title {
+    background: #ECEFF1;
+    padding: 6px 10px;
+    border-bottom: 1px solid #C3CBD2;
+    text-align: left;
+}
+
+QMenuBar {
+    border-bottom: 1px solid #C3CBD2;
+}
+
+QMenuBar::item {
+    padding: 4px 10px;
+    background: transparent;
+}
+
+QMenuBar::item:selected, QMenu::item:selected {
+    background: #C3CBD2;
+}
+
+QMenu {
+    background: #F8FAF9;
+    border: 1px solid #C3CBD2;
+}
+
+QMenu::item {
+    padding: 4px 18px;
+}
+
+QToolBar {
+    border: none;
+    border-bottom: 1px solid #C3CBD2;
+    padding: 4px;
+    spacing: 6px;
+}
+
+QToolBar::separator {
+    background: #C3CBD2;
+    width: 1px;
+    margin: 4px 6px;
+}
+
+QToolButton {
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    background: transparent;
+}
+
+QToolButton:hover {
+    border: 1px solid #C3CBD2;
+}
+
+QToolButton:checked {
+    background: #F8FAF9;
+    border: 1px solid #C3CBD2;
+}
+
+QStatusBar {
+    border-top: 1px solid #C3CBD2;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+QSplitter::handle {
+    background: #C3CBD2;
+}
+
+QFrame#divider {
+    background: #C3CBD2;
+    border: none;
+}
+
+QFrame#playback {
+    border-top: 1px solid #C3CBD2;
+}
+
+QLabel#section {
+    font-size: 10pt;
+}
+
+#mono, QAbstractSpinBox, QTableWidget {
+    font-family: "Cascadia Mono", Consolas;
+}
+
+QLabel#overlay, QFrame#overlay {
+    background: #F8FAF9;
+    border: 1px solid #C3CBD2;
+    padding: 6px 8px;
+}
+
+QPushButton {
+    background: #F8FAF9;
+    border: 1px solid #C3CBD2;
+    padding: 6px 14px;
+}
+
+QPushButton:hover {
+    border-color: #1D2833;
+}
+
+QPushButton:pressed {
+    background: #C3CBD2;
+}
+
+QPushButton:disabled {
+    color: #C3CBD2;
+}
+
+QPushButton#primary {
+    background: #003B6F;
+    border: 1px solid #003B6F;
+    color: #F8FAF9;
+    font-weight: 600;
+    padding: 8px 14px;
+}
+
+QPushButton#primary:disabled {
+    background: #C3CBD2;
+    border-color: #C3CBD2;
+}
+
+QComboBox, QAbstractSpinBox {
+    background: #F8FAF9;
+    border: 1px solid #C3CBD2;
+    padding: 3px 6px;
+}
+
+QComboBox:focus, QAbstractSpinBox:focus {
+    border-color: #003B6F;
+}
+
+QComboBox QAbstractItemView {
+    background: #F8FAF9;
+    border: 1px solid #C3CBD2;
+    selection-background-color: #C3CBD2;
+    selection-color: #1D2833;
+}
+
+QGraphicsView {
+    background: #F8FAF9;
+    border: none;
+}
+
+QTableWidget {
+    background: #F8FAF9;
+    border: 1px solid #C3CBD2;
+    gridline-color: #C3CBD2;
+    selection-background-color: #ECEFF1;
+    selection-color: #1D2833;
+}
+
+QHeaderView::section {
+    background: #ECEFF1;
+    border: none;
+    border-bottom: 1px solid #C3CBD2;
+    padding: 4px 6px;
+    font-family: "Segoe UI";
+    font-weight: 600;
+}
+
+QSlider::groove:horizontal {
+    height: 4px;
+    background: #C3CBD2;
+}
+
+QSlider::sub-page:horizontal {
+    background: #B5800F;
+}
+
+QSlider::handle:horizontal {
+    background: #F8FAF9;
+    border: 1px solid #1D2833;
+    width: 10px;
+    margin: -6px 0;
+}

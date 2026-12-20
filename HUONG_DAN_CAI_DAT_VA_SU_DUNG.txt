@@ -1,0 +1,308 @@
+HƯỚNG DẪN CÀI ĐẶT VÀ SỬ DỤNG
+Ứng dụng giải bài toán người du lịch (TSP) bằng tìm kiếm đồ thị
+(UCS, Greedy BFS, A*) và tối ưu đàn kiến thuần (AS, ACS, MMAS), có giao diện
+đồ họa PyQt6, chạy trên dòng lệnh và script thực nghiệm.
+
+Mọi lệnh trong tài liệu này chạy từ thư mục app, tức thư mục chứa main.py
+và requirements.txt.
+
+1. Yêu cầu môi trường
+
+- Python 3.11 trở lên. Kiểm tra phiên bản:
+  python --version
+- Các thư viện khai báo trong requirements.txt:
+  numpy, matplotlib, PyQt6, pyqtgraph, pytest
+  File requirements.txt không khóa số phiên bản; pip sẽ cài bản mới nhất
+  tương thích tại thời điểm cài.
+- Hệ điều hành: Windows (PowerShell hoặc CMD), Linux hoặc macOS.
+- Giao diện đồ họa cần màn hình và môi trường hiển thị của hệ điều hành.
+  Chạy trên dòng lệnh (--list-datasets, --algo) và script thực nghiệm
+  không cần mở cửa sổ ứng dụng.
+
+2. Cài đặt môi trường ảo
+
+Mở PowerShell tại thư mục app rồi chạy:
+
+  python -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+  python -m pip install -r requirements.txt
+
+Nếu PowerShell chặn script kích hoạt, chạy lệnh sau trong phiên hiện tại
+rồi kích hoạt lại:
+
+  Set-ExecutionPolicy -Scope Process RemoteSigned
+  .\.venv\Scripts\Activate.ps1
+
+Trên CMD, thay lệnh kích hoạt bằng:
+
+  .venv\Scripts\activate.bat
+
+Trên Linux hoặc macOS:
+
+  python3 -m venv .venv
+  source .venv/bin/activate
+  python3 -m pip install -r requirements.txt
+
+Từ đây, lệnh viết dạng python được hiểu là trình thông dịch trong môi
+trường ảo trên Windows. Trên Linux hoặc macOS thay python bằng python3.
+Kết thúc phiên làm việc trong môi trường ảo bằng lệnh:
+
+  deactivate
+
+3. Chạy giao diện đồ họa PyQt6
+
+Khởi chạy bằng một trong hai lệnh:
+
+  python main.py --gui
+  python main.py
+
+Không truyền tham số cũng mở giao diện, vì --gui là chế độ mặc định.
+Khi khởi động, ứng dụng nạp bộ dữ liệu berlin52 và chọn sẵn thuật toán
+Min-Max Ant System (MMAS).
+
+3.1 Chọn bộ dữ liệu và thuật toán
+
+Trên thanh công cụ có cụm Bộ dữ liệu gồm hộp chọn tên bộ dữ liệu và hai
+nút Sinh ngẫu nhiên, Nạp tệp TSPLIB. Các bộ dữ liệu có sẵn gồm:
+burma14, ulysses16, eil51, berlin52, kroA100, synthetic_5, synthetic_6,
+synthetic_7, synthetic_8, synthetic_9, synthetic_10, synthetic_11,
+synthetic_12.
+
+- Sinh ngẫu nhiên: mở hộp thoại Số thành phố (mặc định 30, khoảng từ 3
+  đến 1000) và tạo bản đồ ngẫu nhiên với số thành phố đã nhập.
+- Nạp tệp TSPLIB: mở hộp thoại chọn tệp .tsp trên đĩa.
+- Hai thao tác trên cũng có trong menu Dữ liệu và menu Tệp.
+
+Panel bên trái có tiêu đề Thuật toán và tham số. Hộp chọn Thuật toán gồm
+sáu mục: UCS, Greedy BFS, A*, Ant System (AS), Ant Colony System (ACS),
+Min-Max Ant System (MMAS). Chọn mục khác bằng menu Thuật toán trên thanh
+thực đơn cũng đổi hộp chọn này.
+
+Phía dưới các tham số, panel trái hiện Bộ dữ liệu đang mở gồm Tên, Số
+thành phố, Nghiệm tối ưu đã biết và Kiểu khoảng cách của bộ dữ liệu hiện
+tại.
+
+3.2 Chỉnh tham số thuật toán
+
+Panel tham số đổi theo thuật toán đã chọn:
+
+- UCS, Greedy BFS, A*: chỉ có Giới hạn thời gian (s), mặc định 300 giây.
+- Ant System (AS): Số kiến; α, trọng số pheromone; β, trọng số heuristic;
+  ρ, tốc độ bay hơi; Q, lượng pheromone; Số vòng lặp; Seed ngẫu nhiên.
+  Mặc định: α = 1, β = 3, ρ = 0,5, Q = 1, Số vòng lặp = 500, Seed = 0.
+- Ant Colony System (ACS): Số kiến; α, trọng số pheromone; β, trọng số
+  heuristic; ρ, tốc độ bay hơi; ξ, bay hơi cục bộ; q0, ngưỡng khai thác;
+  Số vòng lặp; Seed ngẫu nhiên.
+  Mặc định: Số kiến = 10, α = 1, β = 3, ρ = 0,1, ξ = 0,1, q0 = 0,9,
+  Số vòng lặp = 500, Seed = 0.
+- Min-Max Ant System (MMAS): Số kiến; α, trọng số pheromone; β, trọng số
+  heuristic; ρ, tốc độ bay hơi; p_best, xác suất chọn lại; Số vòng lặp;
+  Seed ngẫu nhiên.
+  Mặc định: α = 1, β = 3, ρ = 0,02, p_best = 0,05, Số vòng lặp = 500,
+  Seed = 0.
+
+Với AS và MMAS, ô Số kiến để ở trạng thái Bằng n nghĩa là số kiến bằng
+số thành phố của bộ dữ liệu đang mở.
+
+3.3 Chỉnh sửa thành phố trên bản đồ
+
+Thanh công cụ có ba chế độ làm việc với bản đồ: Thêm thành phố, Kéo thả
+và Xóa. Ba chế độ này cũng nằm trong menu Dữ liệu.
+
+- Thêm thành phố: bấm chuột trái vào vị trí trống trên bản đồ để thêm
+  một thành phố tại đó.
+- Kéo thả: kéo một thành phố để đổi vị trí; kéo nền bản đồ để di chuyển
+  khung nhìn.
+- Xóa: bấm chuột trái vào một thành phố, hoặc bấm chuột phải vào thành
+  phố ở bất kỳ chế độ nào, để xóa thành phố đó.
+- Lăn chuột để phóng to, thu nhỏ. Menu Hiển thị có lệnh Vừa khung để đưa
+  toàn bộ thành phố vào khung nhìn và mục Vết pheromone để bật, tắt lớp
+  vết pheromone trên bản đồ.
+
+Chương trình cần ít nhất 3 thành phố mới chạy được. Dưới 3 thành phố,
+nút chạy báo: Không chạy được khi có dưới 3 thành phố: thêm thành phố
+để tiếp tục.
+
+Sau khi thêm, kéo hoặc xóa thành phố, tên bộ dữ liệu hiển thị kèm nhãn
+(đã sửa) và nghiệm tối ưu đã biết không còn áp dụng. Không chỉnh sửa
+được thành phố trong lúc thuật toán đang chạy.
+
+3.4 Chạy, tạm dừng, bước kế và đặt lại
+
+- Chạy mô phỏng: nút ở panel trái, hoặc menu Thuật toán rồi chọn
+  Chạy mô phỏng.
+- Thanh phát phía dưới bản đồ có nút Tạm dừng (đổi tên thành Tiếp tục
+  khi đang tạm dừng), nút Bước kế, thanh trượt tiến độ và ô hiện số
+  vòng lặp, ví dụ 0 / 500. Nhấn Bước kế khi chưa chạy sẽ bắt đầu lượt
+  chạy và dừng ở bước đầu tiên; nhấn Bước kế trong lúc đang chạy sẽ tiến
+  thêm một bước. Thanh trượt chỉ để hiển thị tiến độ.
+- Đặt lại: nút ở panel trái, hoặc menu Thuật toán rồi chọn Đặt lại.
+  Lệnh này dừng lượt chạy đang diễn ra nếu có, xóa lộ trình và đường
+  cong đang hiển thị, đưa giao diện về trạng thái ban đầu.
+
+Panel bên phải có tiêu đề Hội tụ, gồm đồ thị Độ dài tốt nhất theo vòng
+lặp, mục Lượt chạy hiện tại (Độ dài tốt nhất, Nghiệm tối ưu, Gap so với
+tối ưu, Thời gian đã chạy, Nút mở rộng / vòng lặp, τmax hiện tại,
+τmin hiện tại) và bảng So sánh lượt chạy trên bộ dữ liệu hiện tại với
+các cột Thuật toán, Độ dài tốt nhất, Gap (%), Thời gian (s). Mỗi lượt
+chạy xong thêm một hàng vào bảng này.
+
+3.5 Lưu cấu hình và xuất kết quả
+
+- Lưu cấu hình: nút ở panel trái hoặc menu Tệp rồi chọn Lưu cấu hình.
+  Hộp thoại lưu tệp JSON, tên mặc định cau_hinh.json, gồm tên thuật toán,
+  tên bộ dữ liệu và các tham số đang chọn.
+- Xuất CSV: nút hoặc menu Tệp rồi chọn Xuất CSV. Hộp thoại lưu tệp CSV,
+  tên mặc định so_sanh.csv; mỗi hàng là một lượt chạy đã hoàn tất với
+  các cột thuật toán, bộ dữ liệu, độ dài, độ dài tối ưu, Gap, thời gian,
+  seed, số nút mở rộng, biên tối đa, số vòng lặp, vòng đạt tốt nhất,
+  hết thời gian, chứng minh tối ưu và thời gian tạm dừng.
+- Xuất biểu đồ: nút hoặc menu Tệp rồi chọn Xuất biểu đồ. Hộp thoại lưu
+  ảnh PNG, tên mặc định hoi_tu.png, là ảnh chụp đồ thị hội tụ ở panel
+  phải.
+
+Cả ba hộp thoại đều cho chọn thư mục và đổi tên tệp đích trước khi lưu.
+
+4. Chạy trên dòng lệnh
+
+Liệt kê bộ dữ liệu:
+
+  python main.py --list-datasets
+
+Lệnh này in tên, nhóm, số thành phố n, kiểu khoảng cách và độ dài tối
+ưu đã biết của từng bộ dữ liệu.
+
+Các đối số của main.py:
+
+  --gui                 mở giao diện đồ họa (mặc định khi không có đối số khác)
+  --list-datasets       liệt kê các bộ dữ liệu có sẵn rồi thoát
+  --algo <tên>          chạy một thuật toán trên dòng lệnh; tên hợp lệ:
+                        ucs, greedy, astar, as, acs, mmas
+  --dataset <tên>       bộ dữ liệu để chạy; mặc định berlin52
+  --seed <số nguyên>    hạt giống ngẫu nhiên, chỉ dùng cho AS, ACS, MMAS
+  --iterations <số nguyên>
+                        số vòng lặp, chỉ dùng cho AS, ACS, MMAS
+  --time-limit <số thực>
+                        giới hạn thời gian theo giây, lưu vào time_limit_s;
+                        chỉ dùng cho UCS, Greedy BFS, A*
+  --n-ants <số nguyên>  số kiến, chỉ dùng cho AS, ACS, MMAS
+  --alpha <số thực>     α, trọng số pheromone, chỉ dùng cho AS, ACS, MMAS
+  --beta <số thực>      β, trọng số heuristic, chỉ dùng cho AS, ACS, MMAS
+  --rho <số thực>       ρ, tốc độ bay hơi, chỉ dùng cho AS, ACS, MMAS
+  --q0 <số thực>        q0, ngưỡng khai thác, chỉ dùng cho ACS
+  --xi <số thực>        ξ, bay hơi cục bộ, chỉ dùng cho ACS
+  --p-best <số thực>    p_best, xác suất chọn lại, chỉ dùng cho MMAS
+  --Q <số thực>         Q, lượng pheromone, chỉ dùng cho AS
+
+Khi chạy nhóm tìm kiếm, tham số thuật toán mặc định gồm giới hạn thời
+gian 300 giây. Khi chạy nhóm ACO, tham số mặc định của từng thuật toán
+đúng như mục 3.2; đối số truyền trên dòng lệnh ghi đè giá trị mặc định.
+
+Nếu truyền tham số không áp dụng cho thuật toán đã chọn, chương trình
+bỏ qua tham số đó và in cảnh báo ra stderr, ví dụ dòng Bỏ qua tham số
+không dùng cho Ant System (AS): q0 khi truyền --q0 cùng --algo as.
+
+Kết quả in ra gồm năm dòng: Thuật toán, Bộ dữ liệu, Độ dài tốt nhất,
+Gap (%) và Thời gian (s). Nếu lượt chạy hết giới hạn thời gian, thêm
+dòng Ghi chú: đã hết giới hạn thời gian.
+
+Ví dụ chạy trực tiếp:
+
+  python main.py --algo astar --dataset burma14
+  python main.py --algo mmas --dataset berlin52 --seed 0 --iterations 500
+  python main.py --algo acs --dataset eil51 --seed 1 --iterations 200 --n-ants 10 --alpha 1 --beta 3 --rho 0.1 --xi 0.1 --q0 0.9
+
+Ví dụ kèm Q của AS và giới hạn thời gian của nhóm tìm kiếm:
+
+  python main.py --algo as --dataset eil51 --seed 0 --iterations 200 --n-ants 20 --alpha 1 --beta 3 --rho 0.5 --Q 1
+  python main.py --algo greedy --dataset berlin52 --time-limit 60
+
+5. Tái lập thực nghiệm và vẽ biểu đồ
+
+Chạy toàn bộ thực nghiệm đo thời gian và sai số:
+
+  python experiments/run_benchmarks.py
+
+Script dùng 4 tiến trình song song, chạy sáu thuật toán ucs, greedy,
+astar, as, acs, mmas trên các bộ dữ liệu synthetic_5 đến synthetic_12,
+burma14, ulysses16, eil51, berlin52, kroA100. Nhóm tìm kiếm chạy một lần
+mỗi cấu hình với giới hạn thời gian 60 giây, riêng A* trên burma14 và
+ulysses16 là 120 giây; Greedy BFS chạy trên cả ba bộ lớn. Nhóm ACO chạy
+10 seed từ 0 đến 9, mỗi lượt 500 vòng lặp. Khi xong, script in tổng số
+lượt chạy, số nhóm và thời gian tổng.
+
+Kết quả ghi vào thư mục experiments\results\:
+
+  experiments\results\benchmark_raw.csv        kết quả từng lượt chạy
+  experiments\results\benchmark_summary.csv    tổng hợp theo bộ dữ liệu và thuật toán
+  experiments\results\convergence_curves.json  đường cong hội tụ trung bình của AS, ACS, MMAS
+  experiments\results\best_tours.json          lộ trình tốt nhất của từng cấu hình
+
+Sau đó vẽ biểu đồ từ các tệp kết quả trên:
+
+  python experiments/plot_results.py
+
+Phải chạy run_benchmarks.py trước, vì plot_results.py đọc bốn tệp trong
+experiments\results\. Biểu đồ ghi vào experiments\results\figures\:
+
+  fig_3_1_nodes_expanded.png    số nút mở rộng của UCS, Greedy BFS, A*
+  fig_3_2_greedy_gap.png        Gap của Greedy BFS theo bộ dữ liệu
+  fig_3_3_aco_convergence.png   đường hội tụ của AS, ACS, MMAS
+  fig_3_4_aco_gap_boxplot.png   phân bố Gap của AS, ACS, MMAS qua 10 seed
+  fig_3_5_best_tours_map.png    tour tốt nhất trên burma14, eil51, berlin52, kroA100
+
+6. Chạy kiểm thử tự động
+
+Từ thư mục app, chạy toàn bộ kiểm thử bằng pytest:
+
+  python -m pytest tests -v
+
+Thư mục tests gồm bốn tệp: test_tsp.py (nạp bộ dữ liệu và sinh dữ liệu
+tổng hợp), test_search.py (UCS, Greedy BFS, A*), test_aco.py (AS, ACS,
+MMAS) và test_ui_smoke.py (khởi tạo giao diện). Lệnh in tổng kết số kiểm
+thử đạt và lỗi ở dòng cuối, trả mã thoát 0 khi toàn bộ kiểm thử đều đạt.
+
+7. Cấu trúc thư mục app
+
+  app\
+    main.py                        điểm khởi chạy GUI và CLI
+    requirements.txt               danh sách thư viện cần cài
+    HUONG_DAN_CAI_DAT_VA_SU_DUNG.txt
+                                   tài liệu này
+    algorithms\
+      __init__.py
+      search.py                    UCS, Greedy BFS, A* với heuristic MST
+      aco.py                       AS, ACS, MMAS
+      heuristics.py                heuristic MST dùng cho A*
+    core\
+      __init__.py
+      tsp.py                       nạp dữ liệu TSPLIB, sinh dữ liệu tổng hợp
+      metrics.py                   độ dài tour, Gap, cấu trúc kết quả lượt chạy
+    datasets\
+      tsplib\
+        burma14.tsp, ulysses16.tsp, eil51.tsp, berlin52.tsp, kroA100.tsp
+        metadata.json              số thành phố, kiểu khoảng cách, độ dài tối ưu
+      synthetic\
+        synthetic_5.tsp đến synthetic_12.tsp
+        metadata.json
+    experiments\
+      run_benchmarks.py            chạy toàn bộ thực nghiệm, ghi CSV và JSON
+      plot_results.py              vẽ năm biểu đồ PNG từ kết quả thực nghiệm
+      capture_ui_screenshots.py    chụp ảnh giao diện phục vụ minh họa
+      results\                     benchmark_raw.csv, benchmark_summary.csv,
+                                   convergence_curves.json, best_tours.json,
+                                   thư mục figures\ chứa biểu đồ PNG,
+                                   thư mục ui_screenshots\ chứa ảnh chụp giao diện
+    tests\
+      test_tsp.py, test_search.py, test_aco.py, test_ui_smoke.py
+    ui\
+      __init__.py                  danh mục thuật toán dùng chung cho GUI và CLI
+      main_window.py               cửa sổ chính, menu, thanh phát, xuất kết quả
+      control_panel.py             chọn thuật toán và chỉnh tham số
+      map_canvas.py                bản đồ thành phố, thêm, kéo, xóa thành phố
+      metrics_panel.py             đồ thị hội tụ, chỉ số và bảng so sánh lượt chạy
+      sim_worker.py                chạy thuật toán trong luồng riêng của GUI
+      theme.qss                    kiểu hiển thị của giao diện
+
+Các thư mục __pycache__ và .pytest_cache là bộ nhớ đệm do Python và
+pytest tự sinh khi chạy.

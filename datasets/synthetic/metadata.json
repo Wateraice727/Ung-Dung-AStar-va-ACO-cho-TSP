@@ -1,0 +1,50 @@
+{
+  "synthetic_5": {
+    "n": 5,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 192.0,
+    "file": "synthetic_5.tsp"
+  },
+  "synthetic_6": {
+    "n": 6,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 248.0,
+    "file": "synthetic_6.tsp"
+  },
+  "synthetic_7": {
+    "n": 7,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 250.0,
+    "file": "synthetic_7.tsp"
+  },
+  "synthetic_8": {
+    "n": 8,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 252.0,
+    "file": "synthetic_8.tsp"
+  },
+  "synthetic_9": {
+    "n": 9,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 257.0,
+    "file": "synthetic_9.tsp"
+  },
+  "synthetic_10": {
+    "n": 10,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 280.0,
+    "file": "synthetic_10.tsp"
+  },
+  "synthetic_11": {
+    "n": 11,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 286.0,
+    "file": "synthetic_11.tsp"
+  },
+  "synthetic_12": {
+    "n": 12,
+    "edge_weight_type": "EUC_2D",
+    "optimal_length": 316.0,
+    "file": "synthetic_12.tsp"
+  }
+}
